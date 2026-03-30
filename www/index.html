@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About — HTTP Server from Scratch</title>
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            max-width: 720px;
+            margin: 60px auto;
+            padding: 0 24px;
+            color: #1a1a2e;
+            background: #f4f6fb;
+        }
+        h1 { color: #16213e; border-bottom: 2px solid #0f3460; padding-bottom: 8px; }
+        h2 { color: #0f3460; margin-top: 32px; }
+        code, pre {
+            background: #e8ecf4;
+            border-radius: 4px;
+            font-family: "Fira Code", "Cascadia Code", monospace;
+        }
+        code { padding: 2px 6px; }
+        pre  { padding: 14px 18px; overflow-x: auto; }
+        ul li { margin: 6px 0; }
+        .badge {
+            display: inline-block;
+            background: #0f3460;
+            color: #fff;
+            border-radius: 4px;
+            padding: 2px 10px;
+            font-size: 0.82rem;
+            margin-right: 6px;
+        }
+    </style>
+</head>
+<body>
+    <h1>HTTP/1.1 Server — Built from Scratch</h1>
+    <p>
+        This page is being served by a pure-Python HTTP/1.1 server written
+        without any web framework.  The static file you are reading right now
+        was read from the <code>www/</code> directory and returned with the
+        correct <code>Content-Type: text/html</code> header.
+    </p>
+
+    <h2>Architecture</h2>
+    <ul>
+        <li><span class="badge">server.py</span> Raw TCP socket accepting loop</li>
+        <li><span class="badge">request.py</span> Byte-level HTTP/1.1 parser</li>
+        <li><span class="badge">response.py</span> HTTP response serialiser</li>
+        <li><span class="badge">router.py</span> Path-to-handler dispatch table</li>
+        <li><span class="badge">thread_pool.py</span> Fixed-size worker thread pool</li>
+        <li><span class="badge">main.py</span> Entry point and route definitions</li>
+    </ul>
+
+    <h2>Available Endpoints</h2>
+    <pre>GET /          → plain-text welcome message
+GET /api/hello → JSON response
+GET /about     → this HTML page</pre>
+
+    <h2>Try it out</h2>
+    <pre>curl http://localhost:8080/
+curl http://localhost:8080/api/hello
+curl http://localhost:8080/about</pre>
+
+    <h2>Stack</h2>
+    <p>Python 3.9+ &nbsp;·&nbsp; Standard library only &nbsp;·&nbsp;
+    <code>socket</code>, <code>threading</code>, <code>queue</code>,
+    <code>json</code>, <code>os</code>, <code>logging</code></p>
+</body>
+</html>

@@ -1,0 +1,31 @@
+# Python byte-compiled cache — never useful inside an image
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Test suite — not needed at runtime, keeps the image lean
+tests/
+
+# Editor and OS artefacts
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Documentation — not needed at runtime
+*.md
+
+# Git metadata
+.git/
+.gitignore
+
+# Empty scaffold directory created during initial setup
+http_server/
+
+# Environment files — must never be baked into an image
+.env
+.env.*
+*.env
