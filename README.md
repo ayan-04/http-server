@@ -197,7 +197,7 @@ Edit the constants at the top of `main.py`:
 ### Step 1 — Clone the repository
 
 ```bash
-git clone https://github.com/your-username/http-server.git
+git clone https://github.com/ayan-04/http-server.git
 cd http-server
 ```
 
